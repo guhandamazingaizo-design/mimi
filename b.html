@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ester: Malkia wa Moyo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f7f3f0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+        }
+        #start-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #4a3b33;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+        .slide-container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            width: 90%;
+            max-width: 1100px;
+            margin: 20px;
+        }
+        h1 { color: #4a3b33; font-family: 'Playfair Display', serif; font-size: clamp(30px, 8vw, 60px); text-align: center; margin: 0; }
+        .image-tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; width: 100%; margin-top: 30px; }
+        .image-tile { background: #fafafa; border-radius: 10px; border: 1px solid #eee; height: 450px; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        .image-tile img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+        .audio-player { margin-top: 30px; width: 100%; max-width: 500px; }
+        audio { width: 100%; }
+        .hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div id="start-overlay" onclick="initPage()">
+        <h1 style="color: white;">Zawadi ya Ester 🎁</h1>
+        <p>Gusa hapa kuifungua...</p>
+    </div>
+
+    <div class="slide-container">
+        <h1>ESTER: MALKIA WA MOYO</h1>
+        <p style="font-style: italic; color: #5d504a; text-align: center;">Sifa za Kipekee na Picha za Kuvutia</p>
+        
+        <div class="image-tile-grid">
+            <div class="image-tile"><img src="IMG-20251226-WA0296.jpg" alt="Ester"></div>
+            <div class="image-tile"><img src="IMG-20260103-WA0094.jpg" alt="Ester"></div>
+            <div class="image-tile"><img src="IMG-20260103-WA0086.jpg" alt="Ester"></div>
+        </div>
+
+        <div class="audio-player">
+            <audio id="mySong" controls loop>
+                <source src="Jua_Langu.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        function initPage() {
+            document.getElementById('start-overlay').classList.add('hidden');
+            var audio = document.getElementById("mySong");
+            setTimeout(function() {
+                audio.play().catch(e => console.log("Mziki ulikwama"));
+            }, 100);
+        }
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ester: Malkia wa Moyo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f7f3f0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Pazia la kuanzia kusaidia muziki uplay */
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #4a3b33;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        .slide-container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            width: 90%;
+            max-width: 1100px;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #4a3b33;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 8vw, 60px);
+            margin: 0;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #5d504a;
+            font-size: clamp(16px, 4vw, 20px);
+            font-weight: 300;
+            font-style: italic;
+            margin: 10px 0 30px 0;
+            text-align: center;
+        }
+
+        .image-tile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .image-tile {
+            background: #fafafa;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            overflow: hidden;
+            height: 450px; /* Urefu ulioimarishwa */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-tile img {
+            max-width: 100%;
+            max-height: 100%;
+            /* Hii inahakikisha picha haikatiki (no cropping) */
+            object-fit: contain; 
+            border-radius: 6px;
+        }
+
+        .audio-player {
+            margin-top: 30px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        audio {
+            width: 100%;
+        }
+
+        .hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-overlay" onclick="initPage()">
+        <h1 style="color: white; font-size: 40px;">Zawadi ya Ester 🎁</h1>
+        <p>Gusa hapa kuifungua...</p>
+    </div>
+
+    <div class="slide-container">
+        <h1>ESTER: MALKIA WA MOYO</h1>
+        <p class="subtitle">Sifa za Kipekee na Picha za Kuvutia</p>
+        
+        <div class="image-tile-grid">
+            <div class="image-tile">
+                <img src="IMG-20251226-WA0296.jpg" alt="Ester Radiant">
+            </div>
+            <div class="image-tile">
+                <img src="IMG-20260103-WA0094.jpg" alt="Ester Smile">
+            </div>
+            <div class="image-tile">
+                <img src="IMG-20260103-WA0086.jpg" alt="Ester Elegant">
+            </div>
+        </div>
+
+        <div class="audio-player">
+            <audio id="Jua_Langu.mp3" controls loop>
+                <source src="Jua_Langu.mp3" type="audio/mpeg">
+                Kivinjari chako hakiauni uchezaji wa sauti.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        function initPage() {
+            // Ficha pazia la kuanzia
+            document.getElementById('start-overlay').classList.add('hidden');
+            
+            // Anza mziki
+            var audio = document.getElementById("mySong");
+            audio.play().catch(function(error) {
+                console.log("Muziki ulikwama kidogo: ", error);
+            });
+        }
+    </script>
+
+</body>
+</html>
